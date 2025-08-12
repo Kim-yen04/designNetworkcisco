@@ -1,0 +1,154 @@
+LAB 03
+----------
+| switch |
+----------
+enable
+configure terminal
+hostname S1
+banner motd ^CĐÂY LÀ SWITCH S1^C
+line console 0
+password con123
+login
+exit
+enable password en123
+enable secret se123
+exit
+
+----------
+| router |
+----------
+enable
+configure terminal
+hostname R1
+banner motd ^CĐÂY LÀ ROUTER R1^C
+line console 0
+password con123
+login
+exit
+enable password en123
+enable secret se123
+
+interface fastethernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+line vty 0 4
+password tel123
+login
+exit
+
+----------
+|   PC   |
+----------
+→ vào PC → desktop → cmd
+telnet 192.168.1.1
+
+---------------
+|  Mã hóa p$$ |
+---------------
+→ trên router (or switch):
+configure terminal
+service password-encryption
+exit
+show running-config
+
+
+
+
+
+
+
+
+
+-----------------------------------------------
+----------
+| router |
+----------
+Bước 1: Đổi hostname và cấu hình banner
+Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# banner motd $Day la router 2811$
+
+Bước 2: Cấu hình địa chỉ IP cho cổng FastEthernet0/0
+R1(config)# interface fastethernet0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+
+Bước 3: Đặt mật khẩu enable
+R1(config)# enable password 123
+R1(config)# enable secret 123
+
+Bước 4: Đặt mật khẩu console và chống trôi dòng nhập lệnh
+R1(config)# line console 0
+R1(config-line)# password cisco
+R1(config-line)# login
+R1(config-line)# logging synchronous
+
+Bước 5: Mã hóa toàn bộ mật khẩu
+R1(config)# service password-encryption
+
+Bước 6: Lưu cấu hình
+R1# write
+
+----------
+| switch |
+----------
+Bước 1: Đổi hostname và cấu hình banner
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname SW1
+SW1(config)# banner motd $Day la switch 2960$
+
+Bước 2: Cấu hình IP cho VLAN1
+SW1(config)# interface vlan1
+SW1(config-if)# ip address 192.168.1.200 255.255.255.0
+SW1(config-if)# no shutdown
+
+Bước 3: Đặt mật khẩu enable
+SW1(config)# enable password 123
+SW1(config)# enable secret 123
+
+Bước 4: Đặt mật khẩu console và chống trôi dòng
+SW1(config)# line console 0
+SW1(config-line)# password cisco
+SW1(config-line)# login
+SW1(config-line)# logging synchronous
+
+Bước 5: Mã hóa toàn bộ mật khẩu
+SW1(config)# service password-encryption
+
+Bước 6: Lưu cấu hình
+SW1# write
+
+→ sau đó cấu hình ip cho PC
+→ bao gồm:
+ip, subnet mask, default gateway
+
+→ và sau đó kiểm thử kết nối
+→ vào cmd pc và ping:
+ping 192.168.1.1     // Ping đến R1
+ping 192.168.1.200   // Ping đến SW1
+
+
+→ kiểm tra thông số thiết bị (trên r1 hoặc sw1)
+→ xem cấu hình running:
+show running-config
+
+→ Xem cấu hình khởi động:
+show startup-config
+
+→ Xem phiên bản IOS:
+show version
+→ Thông tin này bao gồm:
+RAM
+NVRAM
+Flash
+Danh sách các cổng
+Hệ điều hành
+IOS Version
+Dung lượng flash
+
+→ xem nội dung flash
+show flash

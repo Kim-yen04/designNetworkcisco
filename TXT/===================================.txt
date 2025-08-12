@@ -1,0 +1,212 @@
+=========================================
+>>> ROUTER HQ - Cisco 2901 <<<
+=========================================
+Router> enable
+Router# configure terminal
+Router(config)# hostname Router-HQ
+Router-HQ(config)# interface gig0/0
+Router-HQ(config-if)# ip address 208.8.113.1 255.255.255.0
+Router-HQ(config-if)# no shutdown
+Router-HQ(config-if)# exit
+Router-HQ(config)# interface gig0/1
+Router-HQ(config-if)# ip address 192.168.255.1 255.255.255.0
+Router-HQ(config-if)# no shutdown
+Router-HQ(config-if)# exit
+Router-HQ(config)# exit
+
+=========================================
+>>> CORE SWITCH 1 - Catalyst 3850 <<<
+=========================================
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname Core-Switch-1
+Core-Switch-1(config)# vlan 255
+Core-Switch-1(config-vlan)# exit
+Core-Switch-1(config)# interface vlan 255
+Core-Switch-1(config-if)# ip address 192.168.255.3 255.255.255.0
+Core-Switch-1(config-if)# no shutdown
+Core-Switch-1(config-if)# exit
+Core-Switch-1(config)# spanning-tree mode rapid-pvst
+Core-Switch-1(config)# interface range gig0/1 - 2
+Core-Switch-1(config-if-range)# switchport mode trunk
+Core-Switch-1(config-if-range)# no shutdown
+Core-Switch-1(config-if-range)# exit
+Core-Switch-1(config)# interface fa0/1
+Core-Switch-1(config-if)# switchport mode trunk
+Core-Switch-1(config-if)# no shutdown
+Core-Switch-1(config-if)# exit
+Core-Switch-1(config)# interface fa0/2
+Core-Switch-1(config-if)# switchport access vlan 100
+Core-Switch-1(config-if)# no shutdown
+Core-Switch-1(config-if)# exit
+Core-Switch-1(config)# exit
+
+=========================================
+>>> CORE SWITCH 2 - Catalyst 3850 <<<
+=========================================
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname Core-Switch-2
+Core-Switch-2(config)# vlan 255
+Core-Switch-2(config-vlan)# exit
+Core-Switch-2(config)# interface vlan 255
+Core-Switch-2(config-if)# ip address 192.168.255.4 255.255.255.0
+Core-Switch-2(config-if)# no shutdown
+Core-Switch-2(config-if)# exit
+Core-Switch-2(config)# spanning-tree mode rapid-pvst
+Core-Switch-2(config)# interface range gig0/1 - 2
+Core-Switch-2(config-if-range)# switchport mode trunk
+Core-Switch-2(config-if-range)# no shutdown
+Core-Switch-2(config-if-range)# exit
+Core-Switch-2(config)# interface fa0/1
+Core-Switch-2(config-if)# switchport mode trunk
+Core-Switch-2(config-if)# no shutdown
+Core-Switch-2(config-if)# exit
+Core-Switch-2(config)# exit
+
+=========================================
+>>> DISTRIBUTION SWITCH 1 <<<
+=========================================
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname Dist-Switch-1
+Dist-Switch-1(config)# vlan 255
+Dist-Switch-1(config-vlan)# exit
+Dist-Switch-1(config)# interface vlan 255
+Dist-Switch-1(config-if)# ip address 192.168.255.5 255.255.255.0
+Dist-Switch-1(config-if)# no shutdown
+Dist-Switch-1(config-if)# exit
+Dist-Switch-1(config)# spanning-tree mode rapid-pvst
+Dist-Switch-1(config)# interface range gig0/1, fa0/1 - 2
+Dist-Switch-1(config-if-range)# switchport mode trunk
+Dist-Switch-1(config-if-range)# no shutdown
+Dist-Switch-1(config-if-range)# exit
+Dist-Switch-1(config)# exit
+
+=========================================
+>>> DISTRIBUTION SWITCH 2 <<<
+=========================================
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname Dist-Switch-2
+Dist-Switch-2(config)# vlan 255
+Dist-Switch-2(config-vlan)# exit
+Dist-Switch-2(config)# interface vlan 255
+Dist-Switch-2(config-if)# ip address 192.168.255.6 255.255.255.0
+Dist-Switch-2(config-if)# no shutdown
+Dist-Switch-2(config-if)# exit
+Dist-Switch-2(config)# spanning-tree mode rapid-pvst
+Dist-Switch-2(config)# interface range gig0/1, fa0/1 - 2
+Dist-Switch-2(config-if-range)# switchport mode trunk
+Dist-Switch-2(config-if-range)# no shutdown
+Dist-Switch-2(config-if-range)# exit
+Dist-Switch-2(config)# exit
+
+=========================================
+>>> ACCESS SWITCH VLAN 10 <<<
+=========================================
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname Access-VLAN10
+Access-VLAN10(config)# vlan 10
+Access-VLAN10(config-vlan)# exit
+Access-VLAN10(config)# interface range fa0/1, gig1/1
+Access-VLAN10(config-if-range)# switchport access vlan 10
+Access-VLAN10(config-if-range)# switchport mode access
+Access-VLAN10(config-if-range)# no shutdown
+Access-VLAN10(config-if-range)# exit
+Access-VLAN10(config)# exit
+
+=========================================
+>>> ACCESS SWITCH VLAN 20 <<<
+=========================================
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname Access-VLAN20
+Access-VLAN20(config)# vlan 20
+Access-VLAN20(config-vlan)# exit
+Access-VLAN20(config)# interface range fa0/1, gig1/1
+Access-VLAN20(config-if-range)# switchport access vlan 20
+Access-VLAN20(config-if-range)# switchport mode access
+Access-VLAN20(config-if-range)# no shutdown
+Access-VLAN20(config-if-range)# exit
+Access-VLAN20(config)# exit
+
+=========================================
+>>> ACCESS SWITCH VLAN 30 <<<
+=========================================
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname Access-VLAN30
+Access-VLAN30(config)# vlan 30
+Access-VLAN30(config-vlan)# exit
+Access-VLAN30(config)# interface range fa0/1, gig1/1
+Access-VLAN30(config-if-range)# switchport access vlan 30
+Access-VLAN30(config-if-range)# switchport mode access
+Access-VLAN30(config-if-range)# no shutdown
+Access-VLAN30(config-if-range)# exit
+Access-VLAN30(config)# exit
+
+=========================================
+>>> ACCESS SWITCH VLAN 40 <<<
+=========================================
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname Access-VLAN40
+Access-VLAN40(config)# vlan 40
+Access-VLAN40(config-vlan)# exit
+Access-VLAN40(config)# interface range fa0/1, gig1/1
+Access-VLAN40(config-if-range)# switchport access vlan 40
+Access-VLAN40(config-if-range)# switchport mode access
+Access-VLAN40(config-if-range)# no shutdown
+Access-VLAN40(config-if-range)# exit
+Access-VLAN40(config)# exit
+
+=========================================
+>>> WEB SERVER <<<
+=========================================
+IP Address: 192.168.10.2
+Subnet Mask: 255.255.255.0
+Gateway: 192.168.10.1
+
+=========================================
+>>> APP SERVER <<<
+=========================================
+IP Address: 192.168.20.2
+Subnet Mask: 255.255.255.0
+Gateway: 192.168.20.1
+
+=========================================
+>>> DBMS SERVER <<<
+=========================================
+IP Address: 192.168.30.2
+Subnet Mask: 255.255.255.0
+Gateway: 192.168.30.1
+
+=========================================
+>>> PC1-150 <<<
+=========================================
+IP Address: 192.168.10.3
+Subnet Mask: 255.255.255.0
+Gateway: 192.168.10.1
+
+=========================================
+>>> PC151-300 <<<
+=========================================
+IP Address: 192.168.20.3
+Subnet Mask: 255.255.255.0
+Gateway: 192.168.20.1
+
+=========================================
+>>> PC301-450 <<<
+=========================================
+IP Address: 192.168.30.3
+Subnet Mask: 255.255.255.0
+Gateway: 192.168.30.1
+
+=========================================
+>>> LAPTOP 1-50 <<<
+=========================================
+IP Address: 192.168.40.2
+Subnet Mask: 255.255.255.0
+Gateway: 192.168.40.1

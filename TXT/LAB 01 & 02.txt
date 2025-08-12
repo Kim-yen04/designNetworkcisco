@@ -1,0 +1,105 @@
+LAB 01-02
+----------
+| switch |
+----------
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname S1 (đặt tên)
+S1(config)# banner motd #DAY LA SWITCH S1# (hiện thị thông điệp DAY LA SWITCH S1, khi đăng nhập)
+S1(config)# line console 0 (cấu hình cổng console)
+S1(config-line)# password con123
+S1(config-line)# login (bật xác thực mk cho console)
+S1(config-line)# exit
+S1(config)# enable password en123 (ko mã hóa) cho chế độ đặc quyền
+S1(config)# enable secret se123 (mã hóa, ưu tiên hơn) cho chế độ đặc quyền
+S1(config)# exit
+S1#
+S1# show running-config (hiển thị cấu hình running hdh)
+|
+|
+|
+gợi ý kiểm tra lại:
+S1> enable
+Password: en123  → nếu đúng thì vào được chế độ đặc quyền
+
+S1# configure terminal
+S1(config)# line console 0
+→ khi vào lại, sẽ hỏi mật khẩu: con123
+
+→ nếu nhập sai password enable thì phải dùng secret: se123
+
+
+----------
+| router |
+----------
+Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# banner motd #DAY LA ROUTER R1#
+R1(config)# interface fastEthernet 0/0 (vào cấu hình giao diện FastEthernet 0/0)
+R1(config-if)# ip address 192.168.1.1 255.255.255.0 (gán address ip và subnet mask cho giao diện)
+R1(config-if)# no shutdown (kích hoạt giao diện FastEthernet 0/0)
+R1(config-if)# exit
+R1(config)# line console 0
+R1(config-line)# password con123
+R1(config-line)# login
+R1(config-line)# exit
+R1(config)# enable password en123
+R1(config)# enable secret se123
+R1(config)# line vty 0 4 (cấu hình 5 dòng VTY (Telnet/SSH))
+R1(config-line)# password tel123 (đặt mật khẩu tel123 cho truy cập Telnet/SSH)
+R1(config-line)# login (BẬT XÁC THỰC VTY)
+R1(config-line)# exit
+R1(config)# exit (exit chế độ đặc quyền)
+R1#
+|
+|
+|
+Kiểm tra kết nối telnet từ H1 (pc/laptop)
+→ trên pc(h1) mở cmd:
+telnet 192.168.1.1
+→ nếu đúng sẽ hiển thị:
+Trying 192.168.1.1 ... Open
+Password:
+Nhập tel123
+→ nếu đúng sẽ vào prompt
+R1>
+|
+|
+|
+→ trường hợp nó lỗi 
+Packet Tracer PC Command Line 1.0
+PC>telnet 192.168.1.1
+Trying 192.168.1.1 ...
+% Connection timed out; remote host not responding
+PC>telnet 192.168.1.1
+Trying 192.168.1.1 ...
+% Connection timed out; remote host not responding
+PC>
+
+vào cổng fastEthernet 0/0 đã đc bật và có ip 
+R1# show ip interface brief
+→ kết quả đúng sẽ là:
+FastEthernet0/0   192.168.1.1   YES manual   up   up
+→ Nếu đang là administratively down, thì sửa bằng:
+R1(config)# interface fastEthernet 0/0
+R1(config-if)# no shutdown
+|
+|
+|
+cấu hình telnet đã đầy đủ chưa?
+→ Dùng lệnh kiểm tra:
+R1# show running-config
+
+→ Phải có đoạn sau:
+line vty 0 4
+ password tel123
+ login
+
+→ Nếu thiếu, nhập lại:
+R1(config)# line vty 0 4
+R1(config-line)# password tel123
+R1(config-line)# login
+R1(config-line)# exit
+
+và sau đó thử lại telnet 192.168.1.1 .... password:
